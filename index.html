@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+    <!-- GA4: aggregate portfolio traffic; advertising features disabled. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N2PM2G8VKW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      const analyticsUrl = new URL(location.origin + location.pathname);
+      for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+        const value = new URLSearchParams(location.search).get(key);
+        if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) analyticsUrl.searchParams.set(key, value);
+      }
+      gtag('config', 'G-N2PM2G8VKW', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: analyticsUrl.href,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+        cookie_path: '/HRBP-portfolio_2026/'
+      });
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global & Digital HRBP Specialist | 核心履历矩阵</title>
@@ -527,6 +547,7 @@
         </section>
 
         <footer>
+            <p>This site uses Google Analytics for aggregate visit and source statistics, not to identify individual visitors. Advertising personalization is disabled.</p>
             <p>© 2026 HRBP Portfolio | Empowered by Continuous Learning Agility &amp; HR Analytics</p>
         </footer>
 
@@ -534,3 +555,4 @@
 
 </body>
 </html>
+
